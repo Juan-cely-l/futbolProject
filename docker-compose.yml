@@ -42,7 +42,7 @@ services:
       postgres-db:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider 'http://localhost:8080/futbix/v1/teams?page=0&size=1' || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider 'http://127.0.0.1:8080/futbix/v1/teams?page=0&size=1' || exit 1"]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -57,12 +57,12 @@ services:
       dockerfile: Dockerfile
     container_name: futbol-frontend
     ports:
-      - "80:80"
+      - "8081:8080"
     depends_on:
       backend:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1"]
       interval: 30s
       timeout: 3s
       retries: 3

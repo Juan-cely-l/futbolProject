@@ -12,5 +12,5 @@ COPY --from=build /build/target/*.jar app.jar
 USER futbol
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider "http://localhost:8080/futbix/v1/teams?page=0&size=1" || exit 1
+  CMD wget --no-verbose --tries=1 --spider "http://127.0.0.1:8080/futbix/v1/teams?page=0&size=1" || exit 1
 ENTRYPOINT ["java", "-jar", "app.jar"]

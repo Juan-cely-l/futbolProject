@@ -83,3 +83,9 @@ AGENTS.md
 
 ### Docker ###
 .docker/
+
+### Build artifacts / temp files ###
+????????????                       # Docker container ID artifacts (12 hex chars)
+npm-debug.log*
+futbix-frontend@*
+vite                                # Vite temp files at project root
